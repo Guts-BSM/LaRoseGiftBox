@@ -13,7 +13,6 @@ const products = [
   { id: 9, name: 'Clear Love Box — Blush', category: 'Transparent gift boxes', price: 2800, oldPrice: 3300, tag: 'Promotion', image: 'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1000&q=85', description: 'Transparent blush gift box, 50 × 24 × 13 cm. Promotional price: 2,800 DA (regularly 3,300 DA).' },
 ];
 const money = n => n ? new Intl.NumberFormat('fr-DZ').format(n) + ' DA' : 'Contact for price';
-const money = n => new Intl.NumberFormat('fr-DZ').format(n) + ' DA';
 
 function App() {
   const [page, setPage] = useState(() => location.hash.slice(1) || 'home');
