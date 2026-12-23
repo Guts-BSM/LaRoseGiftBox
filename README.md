@@ -2,27 +2,29 @@
 
 Responsive React + Vite storefront for La Rose Giftbox.
 
-## Run locally
-
+## Development
 ```bash
 npm install
 npm run dev
 ```
 
 ## Production build
-
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploy a review preview
+## GitHub Pages
+The workflow in `.github/workflows/deploy-pages.yml` builds the site with the `/LaRoseGiftBox/` base path and deploys it automatically after pushes to `main`.
 
-Import the repository into Vercel and use the default Vite settings. `vercel.json` provides SPA routing for client-side pages.
+## Brand assets
+- Official logo: `public/images/logo.webp`
+- Product photography expected in `public/images/`:
+  - `product-grey-gold.webp`
+  - `product-red-white.webp`
+  - `product-charcoal-black.webp`
+  - `product-vintage-green.webp`
+  - `product-pink-blush.webp`
 
-## Catalogue
-
-- Six classic gift-box styles are included; their prices remain **Contact for price** until confirmed.
-- Three transparent Love-box styles are listed at **2,800 DA** promotional (regular **3,300 DA**), dimensions **50 × 24 × 13 cm**.
-- The product catalogue currently uses temporary stock photos. The uploaded original product photos and official logo still need to be added to the repository.
-- Checkout is a front-end order-request demo only; no payment processing or server-side order storage is connected.
+## Ordering
+This storefront is configured for wholesale enquiries. Checkout sends the selected items and customer details to La Rose on WhatsApp; it does not process online payments.
