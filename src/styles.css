@@ -5,3 +5,13 @@
 
 /* Brand asset and product photography presentation */
 .brand-logo{object-fit:contain;object-position:center}.product-image img,.detail-image img,.hero-visual img,.category-tile img,.story-image img,.about-hero img{background:#f7e9e9}.product-image img{display:block}.product-card{min-width:0}.product-info{align-items:flex-start}.product-name:hover{color:var(--rose)}
+
+.locale-select{border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px;font-size:10px}.theme-toggle{font-size:18px!important}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#f5e8eb;--muted:#c3aeb5;--rose:#d77b99;--rose-dark:#bd6381;--blush:#35272e;--paper:#211a1e;--line:#493740}
+:root[data-theme="dark"] body,:root[data-theme="dark"] .header,:root[data-theme="dark"] .search-strip{background:#211a1e;color:#f5e8eb}
+:root[data-theme="dark"] .announcement,:root[data-theme="dark"] .trust-row,:root[data-theme="dark"] .footer,:root[data-theme="dark"] .story-banner,:root[data-theme="dark"] .category-tile,:root[data-theme="dark"] .order-summary,:root[data-theme="dark"] .payment-note{background:#30232a;color:#e9dce0}
+:root[data-theme="dark"] .nav button,:root[data-theme="dark"] .footer button,:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .page-intro h1,:root[data-theme="dark"] .detail-copy h1,:root[data-theme="dark"] .about-hero h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .product-name{color:#f5e8eb}
+:root[data-theme="dark"] .hero-copy>p,:root[data-theme="dark"] .page-intro>p,:root[data-theme="dark"] .story-copy p,:root[data-theme="dark"] .about-hero p,:root[data-theme="dark"] .detail-copy>p{color:#c3aeb5}
+:root[data-theme="dark"] .checkout-form input,:root[data-theme="dark"] .checkout-form textarea{background:#2b2026;color:#f5e8eb;border-color:#59434d}
+:root[dir="rtl"] .nav,:root[dir="rtl"] .header,:root[dir="rtl"] .footer-main,:root[dir="rtl"] .section-heading,:root[dir="rtl"] .product-info,:root[dir="rtl"] .shop-toolbar{direction:rtl}
+:root[dir="rtl"] .hero-copy,:root[dir="rtl"] .story-copy,:root[dir="rtl"] .about-hero>div{text-align:right}
