@@ -83,7 +83,7 @@ export default function App() {
       <header className="header">
         <button className="icon-btn mobile-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={t.actions.menu}>{mobileOpen ? <X /> : <Menu />}</button>
         <button className="brand" onClick={() => go('home')} aria-label={t.brandName}>
-          <img className="brand-logo" src={`${base}images/logo.webp`} alt={t.brandName} />
+          <img className="brand-logo" src={`${base}images/logo.png`} alt={t.brandName} />
         </button>
         <nav className={mobileOpen ? 'nav nav-open' : 'nav'} aria-label={t.nav.home}>
           <button onClick={() => go('home')}>{t.nav.home}</button>
@@ -116,7 +116,7 @@ export default function App() {
     <footer className="footer">
       <div className="footer-main">
         <div>
-          <button className="brand footer-brand" onClick={() => go('home')}><img className="brand-logo" src={`${base}images/logo.webp`} alt={t.brandName} /></button>
+          <button className="brand footer-brand" onClick={() => go('home')}><img className="brand-logo" src={`${base}images/logo.png`} alt={t.brandName} /></button>
           <p>{t.footer.text}<br />{t.footer.wholesale}</p>
           <a className="social" href="https://www.tiktok.com/@larose.gb" target="_blank" rel="noreferrer"><Instagram size={17} />{t.footer.follow}</a>
         </div>
