@@ -28,3 +28,5 @@ The workflow in `.github/workflows/deploy-pages.yml` builds the site with the `/
 
 ## Ordering
 This storefront is configured for wholesale enquiries. Checkout sends the selected items and customer details to La Rose on WhatsApp; it does not process online payments.
+
+<!-- Trigger a fresh GitHub Pages deployment after switching Pages source to GitHub Actions. -->
