@@ -102,16 +102,14 @@ function App() {
       }
     };
 
-    const originals = new WeakMap();
-    const rendered = new WeakMap();
     const translateNode = node => {
       if (node.nodeType !== Node.TEXT_NODE) return;
-      if (!originals.has(node)) originals.set(node, node.nodeValue);
-      const source = originals.get(node);
+      if (node._laroseOriginal === undefined) node._laroseOriginal = node.nodeValue;
+      const source = node._laroseOriginal;
       const key = source.trim();
       const translated = translations[language]?.[key] || source;
       if (node.nodeValue !== translated) {
-        rendered.set(node, translated);
+        node._laroseRendered = translated;
         node.nodeValue = translated;
       }
     };
@@ -142,8 +140,8 @@ function App() {
       records.forEach(record => {
         if (record.type === 'characterData') {
           const node = record.target;
-          if (rendered.get(node) === node.nodeValue) return;
-          originals.set(node, node.nodeValue);
+          if (node._laroseRendered === node.nodeValue) return;
+          node._laroseOriginal = node.nodeValue;
           translateNode(node);
         }
         record.addedNodes?.forEach(node => {
