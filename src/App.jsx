@@ -22,10 +22,139 @@ function App() {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [language,setLanguage]=useState(()=>localStorage.getItem('larose-language')||'fr');
   const [theme,setTheme]=useState(()=>localStorage.getItem('larose-theme')||'light');
-  useEffect(()=>{localStorage.setItem('larose-language',language);document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';const dict={
-fr:{'Home':'Accueil','Shop all':'Tout voir','Classic boxes':'Boîtes classiques','Our story':'Notre histoire','Wholesale gift boxes':'Coffrets cadeaux en gros','Delivery available to all 58 wilayas':'Livraison dans les 58 wilayas','THE ART OF GIVING':'L’ART D’OFFRIR','Explore the collection':'Découvrir la collection','Made to make someone smile':'Fait pour faire sourire','Thoughtfully curated':'Sélectionné avec soin','Delivered with care':'Livré avec soin','Made personal':'Une touche personnelle','View everything':'Tout découvrir','Gift boxes':'Coffrets cadeaux','Pink gift boxes':'Coffrets roses','Little favourites.':'Nos favoris.','Explore gift boxes':'Découvrir les coffrets','Our little story':'Notre histoire','Get to know us':'En savoir plus','Shop the':'Acheter la','collection.':'collection.','Back to the collection':'Retour à la collection','Your shopping':'Votre','bag.':'panier.','Nothing in here just yet.':'Votre panier est vide.','Explore gifts':'Découvrir les cadeaux','Continue to checkout':'Continuer','Send request on WhatsApp':'Envoyer sur WhatsApp','Need a hand?':'Besoin d’aide ?','Explore':'Explorer','All gifts':'Tous les coffrets'},
-ar:{'Home':'الرئيسية','Shop all':'تسوق الكل','Classic boxes':'الصناديق الكلاسيكية','Our story':'قصتنا','Wholesale gift boxes':'علب هدايا بالجملة','Delivery available to all 58 wilayas':'التوصيل إلى الولايات الـ58','THE ART OF GIVING':'فن تقديم الهدايا','Explore the collection':'اكتشف المجموعة','Made to make someone smile':'صُممت لترسم الابتسامة','Thoughtfully curated':'مختارة بعناية','Delivered with care':'توصيل بعناية','Made personal':'لمسة شخصية','View everything':'عرض الكل','Gift boxes':'علب الهدايا','Pink gift boxes':'علب وردية','Little favourites.':'المفضلات','Explore gift boxes':'اكتشف العلب','Our little story':'قصتنا','Get to know us':'تعرف علينا','Shop the':'تسوق','collection.':'المجموعة','Back to the collection':'العودة للمجموعة','Your shopping':'سلة','bag.':'التسوق','Nothing in here just yet.':'سلتك فارغة حالياً','Explore gifts':'اكتشف الهدايا','Continue to checkout':'متابعة','Send request on WhatsApp':'إرسال عبر واتساب','Need a hand?':'هل تحتاج مساعدة؟','Explore':'استكشف','All gifts':'كل العلب'},en:{}};
-const apply=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.nodeValue.trim();if(dict[language]?.[k])n.nodeValue=n.nodeValue.replace(k,dict[language][k]);}};setTimeout(apply,60);},[language]);
+  useEffect(() => {
+    localStorage.setItem('larose-language', language);
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+
+    // Translate from the original English copy on every render. This avoids the
+    // old one-way text replacement bug, where switching languages again did nothing.
+    const translations = {
+      fr: {
+        'Home':'Accueil','Shop all':'Tout voir','Classic boxes':'Boîtes classiques','Our story':'Notre histoire',
+        'Wholesale gift boxes':'Boîtes cadeaux en gros','Delivery available to all 58 wilayas':'Livraison dans les 58 wilayas',
+        'THE ART OF GIVING':'L’ART D’OFFRIR','Explore the collection':'Découvrir la collection',
+        'Made to make someone smile':'Conçu pour faire sourire','Thoughtfully curated':'Choisi avec soin',
+        'Every detail has a story':'Chaque détail a son histoire','Delivered with care':'Livré avec soin',
+        'A lovely surprise, at their door':'Une jolie surprise à leur porte','Made personal':'Une touche personnelle',
+        'Add your own little note':'Ajoutez votre petit mot','A LITTLE SOMETHING FOR EVERYONE':'UN PETIT CADEAU POUR CHACUN',
+        'Find your kind of':'Trouvez votre','lovely.':'bonheur.','View everything':'Tout découvrir',
+        'THE THOUGHTFUL ONE':'LE CADEAU ATTENTIONNÉ','Gift boxes':'Boîtes cadeaux','Pink gift boxes':'Boîtes cadeaux roses',
+        'THE PINK BLUSH COLLECTION':'LA COLLECTION ROSE','THE ONES YOU LOVE MOST':'VOS COUPS DE CŒUR',
+        'Little favourites.':'Petits favoris.','Explore gift boxes':'Découvrir les boîtes','A LITTLE LOVE IN EVERY DETAIL':'UN PEU D’AMOUR DANS CHAQUE DÉTAIL',
+        'Because the':'Parce que les','best gifts say':'meilleurs cadeaux disent','“I thought of you.”':'« J’ai pensé à toi. »',
+        'Get to know us':'En savoir plus','It’s not just a gift. It’s a moment they’ll remember.':'Ce n’est pas qu’un cadeau. C’est un moment inoubliable.',
+        'A THOUGHTFUL LITTLE SOMETHING':'UNE PETITE ATTENTION','Shop the':'Découvrez la','collection.':'collection.',
+        'Discover our signature gift boxes and transparent Love boxes.':'Découvrez nos boîtes cadeaux signature et nos boîtes Love transparentes.',
+        'All gifts':'Toutes les boîtes','lovely finds':'jolies trouvailles','Nothing found just yet. Try another search.':'Aucun résultat. Essayez une autre recherche.',
+        'Back to the collection':'Retour à la collection','A FEW MORE TO LOVE':'ENCORE QUELQUES COUPS DE CŒUR',
+        'You might also like.':'Vous aimerez aussi.','OUR LITTLE STORY':'NOTRE PETITE HISTOIRE',
+        'Giving is a love':'Offrir est un','language.':'langage d’amour.','Find a little lovely':'Trouver un joli cadeau',
+        'YOUR LITTLE BOX OF JOY':'VOTRE PETITE BOÎTE DE BONHEUR','Your shopping':'Votre','bag.':'panier.',
+        'Nothing in here just yet.':'Votre panier est vide pour le moment.','There’s a little lovely waiting to be found.':'Un joli cadeau vous attend.',
+        'Explore gifts':'Découvrir les cadeaux','A little summary':'Récapitulatif','Subtotal':'Sous-total','Delivery':'Livraison',
+        'Confirmed by WhatsApp':'Confirmée sur WhatsApp','Total':'Total','Continue to checkout':'Continuer vers la commande',
+        'Delivery details are confirmed with you':'Les détails de livraison seront confirmés avec vous',
+        'Back to your bag':'Retour au panier','Thank you, lovely.':'Merci beaucoup !','Back to La Rose':'Retour à La Rose',
+        'THE LOVELY PART':'LA TOUCHE FINALE','Make it':'Rendez-le','personal.':'personnel.','Send your wholesale request directly to our team on WhatsApp.':'Envoyez votre demande de commande en gros directement sur WhatsApp.',
+        'Send request on WhatsApp':'Envoyer la demande sur WhatsApp','Need a hand?':'Besoin d’aide ?','Explore':'Découvrir',
+        'Shop all gifts':'Voir tous les cadeaux','Delivery & orders':'Livraison et commandes','A note from us':'Un mot de notre part',
+        'New drops, thoughtful ideas and a little inspiration.':'Nouveautés, idées cadeaux et inspiration.',
+        'Your email address':'Votre adresse e-mail','Follow @larose.gb on TikTok':'Suivre @larose.gb sur TikTok',
+        'Gift boxes made to make every occasion feel special.':'Des boîtes cadeaux pour rendre chaque occasion spéciale.',
+        'Wholesale orders · Delivery across Algeria.':'Commandes en gros · Livraison dans toute l’Algérie.',
+        'Made with love, always ♡':'Fait avec amour, toujours ♡','Algeria · DA':'Algérie · DA',
+        'Quick add':'Ajout rapide','Contact for price':'Prix sur demande','A gift':'Un cadeau','from the':'du','heart':'cœur',
+        'A LITTLE SOMETHING FOR EVERYONE':'UN PETIT CADEAU POUR CHACUN'
+      },
+      ar: {
+        'Home':'الرئيسية','Shop all':'تصفح الكل','Classic boxes':'الصناديق الكلاسيكية','Our story':'قصتنا',
+        'Wholesale gift boxes':'علب هدايا بالجملة','Delivery available to all 58 wilayas':'التوصيل متوفر إلى الولايات الـ58',
+        'THE ART OF GIVING':'فن الإهداء','Explore the collection':'اكتشف المجموعة','Made to make someone smile':'صُممت لترسم الابتسامة',
+        'Thoughtfully curated':'مختارة بعناية','Every detail has a story':'لكل تفصيل حكاية','Delivered with care':'توصيل بعناية',
+        'A lovely surprise, at their door':'مفاجأة جميلة حتى باب المنزل','Made personal':'لمسة شخصية','Add your own little note':'أضف رسالتك الخاصة',
+        'A LITTLE SOMETHING FOR EVERYONE':'هدية صغيرة لكل شخص','Find your kind of':'اعثر على ما','lovely.':'تحبه.','View everything':'عرض الكل',
+        'THE THOUGHTFUL ONE':'هدية باهتمام','Gift boxes':'علب الهدايا','Pink gift boxes':'علب هدايا وردية',
+        'THE PINK BLUSH COLLECTION':'المجموعة الوردية','THE ONES YOU LOVE MOST':'الأكثر محبة','Little favourites.':'اختياراتنا المفضلة',
+        'Explore gift boxes':'اكتشف علب الهدايا','A LITTLE LOVE IN EVERY DETAIL':'قليل من الحب في كل تفصيل',
+        'Because the':'لأن','best gifts say':'أجمل الهدايا تقول','“I thought of you.”':'«لقد فكرت بك»',
+        'Get to know us':'تعرف علينا','It’s not just a gift. It’s a moment they’ll remember.':'ليست مجرد هدية، بل لحظة لا تُنسى.',
+        'A THOUGHTFUL LITTLE SOMETHING':'هدية صغيرة بعناية','Shop the':'تسوق','collection.':'المجموعة.',
+        'Discover our signature gift boxes and transparent Love boxes.':'اكتشف علب الهدايا المميزة وعلب الحب الشفافة.',
+        'All gifts':'كل العلب','lovely finds':'منتجات جميلة','Nothing found just yet. Try another search.':'لم يتم العثور على نتائج. جرّب بحثاً آخر.',
+        'Back to the collection':'العودة إلى المجموعة','A FEW MORE TO LOVE':'المزيد من الخيارات','You might also like.':'قد يعجبك أيضاً.',
+        'OUR LITTLE STORY':'قصتنا الصغيرة','Giving is a love':'الإهداء هو','language.':'لغة الحب.','Find a little lovely':'اكتشف هدية جميلة',
+        'YOUR LITTLE BOX OF JOY':'صندوق سعادتك الصغير','Your shopping':'سلة','bag.':'التسوق.',
+        'Nothing in here just yet.':'سلتك فارغة حالياً.','There’s a little lovely waiting to be found.':'هناك هدية جميلة بانتظارك.',
+        'Explore gifts':'اكتشف الهدايا','A little summary':'ملخص الطلب','Subtotal':'المجموع الفرعي','Delivery':'التوصيل',
+        'Confirmed by WhatsApp':'يتم التأكيد عبر واتساب','Total':'الإجمالي','Continue to checkout':'متابعة الطلب',
+        'Delivery details are confirmed with you':'يتم تأكيد تفاصيل التوصيل معك','Back to your bag':'العودة إلى السلة',
+        'Thank you, lovely.':'شكراً لك!','Back to La Rose':'العودة إلى لا روز','THE LOVELY PART':'الخطوة الجميلة',
+        'Make it':'اجعلها','personal.':'شخصية.','Send your wholesale request directly to our team on WhatsApp.':'أرسل طلب الجملة مباشرة إلى فريقنا عبر واتساب.',
+        'Send request on WhatsApp':'إرسال الطلب عبر واتساب','Need a hand?':'هل تحتاج إلى مساعدة؟','Explore':'استكشف',
+        'Shop all gifts':'تصفح كل الهدايا','Delivery & orders':'التوصيل والطلبات','A note from us':'رسالة منا',
+        'New drops, thoughtful ideas and a little inspiration.':'منتجات جديدة وأفكار هدايا مميزة.',
+        'Your email address':'بريدك الإلكتروني','Follow @larose.gb on TikTok':'تابع @larose.gb على تيك توك',
+        'Gift boxes made to make every occasion feel special.':'علب هدايا تجعل كل مناسبة مميزة.',
+        'Wholesale orders · Delivery across Algeria.':'طلبات بالجملة · التوصيل إلى جميع أنحاء الجزائر.',
+        'Made with love, always ♡':'صُنع بكل حب دائماً ♡','Algeria · DA':'الجزائر · دج',
+        'Quick add':'إضافة سريعة','Contact for price':'السعر عند التواصل','A gift':'هدية','from the':'من','heart':'القلب'
+      }
+    };
+
+    const originals = new WeakMap();
+    const rendered = new WeakMap();
+    const translateNode = node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      const source = originals.get(node);
+      const key = source.trim();
+      const translated = translations[language]?.[key] || source;
+      if (node.nodeValue !== translated) {
+        rendered.set(node, translated);
+        node.nodeValue = translated;
+      }
+    };
+    const translateAttributes = root => {
+      const elements = [root, ...(root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [])];
+      elements.forEach(el => {
+        if (!el || !el.getAttribute) return;
+        ['placeholder','aria-label','title'].forEach(attr => {
+          const value = el.getAttribute(attr);
+          if (value) {
+            const key = 'attr:' + attr;
+            const source = el.dataset[key] || value;
+            el.dataset[key] = source;
+            const translated = translations[language]?.[source] || source;
+            if (value !== translated) el.setAttribute(attr, translated);
+          }
+        });
+      });
+    };
+    const scan = root => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) translateNode(node);
+      translateAttributes(root.nodeType === Node.ELEMENT_NODE ? root : document.body);
+    };
+    scan(document.body);
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        if (record.type === 'characterData') {
+          const node = record.target;
+          if (rendered.get(node) === node.nodeValue) return;
+          originals.set(node, node.nodeValue);
+          translateNode(node);
+        }
+        record.addedNodes?.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) translateNode(node);
+          else if (node.nodeType === Node.ELEMENT_NODE) scan(node);
+        });
+      });
+    });
+    observer.observe(document.body, {subtree:true,childList:true,characterData:true});
+    return () => observer.disconnect();
+  }, [language]);
   useEffect(()=>{localStorage.setItem('larose-theme',theme);document.documentElement.dataset.theme=theme;},[theme]);
 
   useEffect(() => { localStorage.setItem('larose-cart', JSON.stringify(cart)); }, [cart]);
