@@ -15,3 +15,13 @@
 :root[data-theme="dark"] .checkout-form input,:root[data-theme="dark"] .checkout-form textarea{background:#2b2026;color:#f5e8eb;border-color:#59434d}
 :root[dir="rtl"] .nav,:root[dir="rtl"] .header,:root[dir="rtl"] .footer-main,:root[dir="rtl"] .section-heading,:root[dir="rtl"] .product-info,:root[dir="rtl"] .shop-toolbar{direction:rtl}
 :root[dir="rtl"] .hero-copy,:root[dir="rtl"] .story-copy,:root[dir="rtl"] .about-hero>div{text-align:right}
+
+.nav{flex-wrap:nowrap}.nav button{white-space:nowrap}.header-actions{align-items:center}.locale-select{min-height:32px}
+.sort-control{display:flex;align-items:center;gap:8px;color:#8e767d;font-size:10px}.sort-control select{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px}
+.results-count{font-size:10px;color:#a18b90;margin:-12px 0 18px}.whatsapp-outline{background:transparent;border:1px solid var(--rose);color:var(--rose);margin-inline-start:8px}.secondary-btn{background:transparent;border:1px solid var(--rose);color:var(--rose)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0 35px}.info-grid article{border:1px solid var(--line);padding:28px}.info-grid article svg{color:var(--rose)}.info-grid h2{font:500 24px var(--serif);margin:18px 0 8px}.info-grid p,.faq-list p,.contact-actions+p{color:#8d777d;font-size:13px;line-height:1.8}
+.faq-list{max-width:760px;margin:0 auto}.faq-list details{border-bottom:1px solid var(--line);padding:18px 0}.faq-list summary{cursor:pointer;font:500 18px var(--serif)}.faq-list p{padding:8px 0 0}
+.contact-actions{display:flex;justify-content:center;gap:12px}.primary-btn.secondary-btn:hover{background:var(--blush)}
+:root[dir="rtl"] .header-actions,:root[dir="rtl"] .detail-actions,:root[dir="rtl"] .trust-row>div,:root[dir="rtl"] .cart-item,:root[dir="rtl"] .footer-main{direction:rtl}
+:root[dir="rtl"] .back-link,:root[dir="rtl"] .text-link,:root[dir="rtl"] .primary-btn,:root[dir="rtl"] .social{flex-direction:row-reverse}
+@media(max-width:760px){.nav{direction:ltr}.header-actions{gap:3px}.locale-select{max-width:58px}.sort-control{margin-inline-start:auto}.shop-toolbar{gap:12px}.filter-pills{flex-wrap:wrap}.info-grid{grid-template-columns:1fr}.contact-actions{flex-direction:column}.whatsapp-outline{margin:18px 0 0}.results-count{margin-top:0}}
