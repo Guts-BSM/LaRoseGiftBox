@@ -32,7 +32,7 @@ function App() {
   const count = cart.reduce((n, item) => n + item.qty, 0);
   const subtotal = cart.reduce((n, item) => n + item.price * item.qty, 0);
   const visibleProducts = useMemo(() => products.filter(p => (category === 'All gifts' || p.category === category) && (p.name.toLowerCase().includes(query.toLowerCase()) || p.category.toLowerCase().includes(query.toLowerCase()))), [category, query]);
-  const add = (product, qty = 1) => { setCart(old => { const found = old.find(i => i.id === product.id); return found ? old.map(i => i.id === product.id ? { ...i, qty: i.qty + qty } : i) : [...old, { ...product, qty }]; }); setNotice(product.name + ' added to your bag'); setTimeout(() => setNotice(''), 2400); };
+  const add = (product, qty = 1) => { if (!product.price) { setNotice('Please contact La Rose for this box’s price.'); setTimeout(() => setNotice(''), 2600); return; } setCart(old => { const found = old.find(i => i.id === product.id); return found ? old.map(i => i.id === product.id ? { ...i, qty: i.qty + qty } : i) : [...old, { ...product, qty }]; }); setNotice(product.name + ' added to your bag'); setTimeout(() => setNotice(''), 2400); };
   const changeQty = (id, delta) => setCart(old => old.map(i => i.id === id ? { ...i, qty: i.qty + delta } : i).filter(i => i.qty > 0));
   const openProduct = p => { setSelected(p); go('product'); };
 
